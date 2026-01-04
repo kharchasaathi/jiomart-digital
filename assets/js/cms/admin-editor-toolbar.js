@@ -82,18 +82,22 @@ toolbar.appendChild(textBgInput);
 
   addBlock(action);
 });
+/* ===============================
+   PAGE BACKGROUND CHANGE
+================================ */
+colorInput.oninput = e => {
+  const state = getState();
+  if (!state.page) return;
 
-  /* PAGE BACKGROUND CHANGE */
-  colorInput.oninput = e => {
-    const state = getState();
-    if (!state.page) return;
+  state.page.style ||= {};
+  state.page.style.backgroundColor = e.target.value;
 
-    state.page.style ||= {};
-    state.page.style.backgroundColor = e.target.value;
+  applyPageBackground(e.target.value);
+};
 
-    applyPageBackground(e.target.value);
-  };
-   /* TEXT BLOCK BACKGROUND CHANGE */
+/* ===============================
+   TEXT BLOCK BACKGROUND CHANGE
+================================ */
 textBgInput.oninput = e => {
   document.dispatchEvent(
     new CustomEvent("cms-text-bg-change", {
@@ -102,8 +106,12 @@ textBgInput.oninput = e => {
   );
 };
 
-  document.body.appendChild(toolbar);
-  toolbarCreated = true;
+/* ===============================
+   FINALIZE TOOLBAR
+================================ */
+document.body.appendChild(toolbar);
+toolbarCreated = true;
+
 
   /* RESTORE SAVED PAGE BG */
   const state = getState();
