@@ -5,6 +5,7 @@
  * ✔ Font family (English + Telugu)
  * ✔ Text block background (100% working)
  * ✔ Root + inner text preserved
+ * ✔ 🔘 Button insert support (NEW)
  ***************************************************/
 
 import { getActiveBlock, getState } from "../core/state.js";
@@ -68,6 +69,9 @@ function createToolbar() {
 
     <button data-style="bold"><b>B</b></button>
     <button data-style="italic"><i>I</i></button>
+
+    <!-- 🔘 INSERT BUTTON -->
+    <button data-insert="button">🔘 Button</button>
   `;
 
   toolbar.style.display = "none";
@@ -83,7 +87,6 @@ function attachToolbar(blockEl) {
   blockEl.after(toolbar);
   toolbar.style.display = "flex";
 }
-
 /* ===============================
    APPLY STYLES (TEXT + CHILDREN + BACKGROUND)
 ================================ */
@@ -156,7 +159,7 @@ function onChange(e) {
 }
 
 /* ===============================
-   BUTTON HANDLER
+   CLICK HANDLER (BOLD / ITALIC / BUTTON)
 ================================ */
 function onClick(e) {
   const btn = e.target.closest("button");
@@ -167,12 +170,34 @@ function onClick(e) {
 
   block.data.style ||= {};
 
+  /* BOLD */
   if (btn.dataset.style === "bold") {
     block.data.style.bold = !block.data.style.bold;
   }
 
+  /* ITALIC */
   if (btn.dataset.style === "italic") {
     block.data.style.italic = !block.data.style.italic;
+  }
+
+  /* 🔘 INSERT BUTTON */
+  if (btn.dataset.insert === "button") {
+    const sel = window.getSelection();
+    if (!sel || !sel.rangeCount) return;
+
+    const range = sel.getRangeAt(0);
+
+    const a = document.createElement("a");
+    a.textContent = "Button";
+    a.href = "#";
+    a.className = "cms-btn";
+    a.setAttribute("contenteditable", "true");
+
+    range.deleteContents();
+    range.insertNode(a);
+
+    sel.removeAllRanges();
+    return;
   }
 
   const el = getActiveBlockElement();
@@ -199,7 +224,7 @@ function getActiveBlockElement() {
 }
 
 /* ===============================
-   BLOCK CLICK
+   BLOCK CLICK (ACTIVATE TOOLBAR)
 ================================ */
 document.addEventListener("click", e => {
   const blockEl = e.target.closest(".cms-text-block.editable");
