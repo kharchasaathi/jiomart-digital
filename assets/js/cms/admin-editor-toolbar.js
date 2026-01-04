@@ -93,10 +93,7 @@ toolbar.appendChild(textBgInput);
 
     applyPageBackground(e.target.value);
   };
-
-  document.body.appendChild(toolbar);
-  toolbarCreated = true;
-/* TEXT BLOCK BACKGROUND CHANGE */
+   /* TEXT BLOCK BACKGROUND CHANGE */
 textBgInput.oninput = e => {
   document.dispatchEvent(
     new CustomEvent("cms-text-bg-change", {
@@ -104,6 +101,10 @@ textBgInput.oninput = e => {
     })
   );
 };
+
+  document.body.appendChild(toolbar);
+  toolbarCreated = true;
+
   /* RESTORE SAVED PAGE BG */
   const state = getState();
   if (state.page?.style?.backgroundColor) {
