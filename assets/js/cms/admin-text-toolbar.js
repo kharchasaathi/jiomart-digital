@@ -294,3 +294,17 @@ document.addEventListener("input", e => {
     anchor.target = e.target.checked ? "_blank" : "_self";
   }
 });
+/* ===============================
+   AUTO SELECT BUTTON TEXT ON CLICK
+================================ */
+document.addEventListener("click", e => {
+  const btn = e.target.closest("a.cms-btn");
+  if (!btn || !getState().adminMode) return;
+
+  const range = document.createRange();
+  range.selectNodeContents(btn);
+
+  const sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(range);
+});
