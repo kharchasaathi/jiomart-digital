@@ -72,6 +72,12 @@ function createToolbar() {
 
     <!-- 🔘 INSERT BUTTON -->
     <button data-insert="button">🔘 Button</button>
+    <!-- 🔗 LINK EDITOR -->
+<input type="url" placeholder="https://example.com" title="Link URL" data-link />
+<label style="display:flex;align-items:center;gap:4px;font-size:12px">
+  <input type="checkbox" data-target />
+  New tab
+</label>
   `;
 
   toolbar.style.display = "none";
