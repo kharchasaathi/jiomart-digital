@@ -86,13 +86,23 @@ function attachToolbar(blockEl) {
    APPLY TEXT STYLE
 ================================ */
 function applyTextStyle(el, style = {}) {
-  el.style.fontSize = style.fontSize ? style.fontSize + "px" : "";
-  el.style.color = style.color || "";
-  el.style.fontFamily = style.fontFamily
-    ? `"${style.fontFamily}", system-ui, sans-serif`
-    : "";
-  el.style.fontWeight = style.bold ? "bold" : "normal";
-  el.style.fontStyle = style.italic ? "italic" : "normal";
+  if (!el) return;
+
+  const apply = target => {
+    target.style.fontSize = style.fontSize ? style.fontSize + "px" : "";
+    target.style.color = style.color || "";
+    target.style.fontFamily = style.fontFamily
+      ? `"${style.fontFamily}", system-ui, sans-serif`
+      : "";
+    target.style.fontWeight = style.bold ? "bold" : "normal";
+    target.style.fontStyle = style.italic ? "italic" : "normal";
+  };
+
+  // root
+  apply(el);
+
+  // children (🔥 THIS WAS MISSING)
+  el.querySelectorAll("*").forEach(child => apply(child));
 }
 /* ===============================
    INPUT HANDLER
