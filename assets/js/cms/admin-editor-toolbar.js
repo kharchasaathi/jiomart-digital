@@ -52,6 +52,11 @@ toolbar.appendChild(createButton("💾 Save", "save"));
   colorInput.type = "color";
   colorInput.style.display = "none";
   toolbar.appendChild(colorInput);
+   /* TEXT BLOCK BG COLOR INPUT (HIDDEN) */
+const textBgInput = document.createElement("input");
+textBgInput.type = "color";
+textBgInput.style.display = "none";
+toolbar.appendChild(textBgInput);
 
   /* CLICK HANDLER */
   toolbar.addEventListener("click", e => {
