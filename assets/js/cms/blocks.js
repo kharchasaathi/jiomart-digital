@@ -25,6 +25,7 @@ export function renderBlocks(container) {
   page.blocks.forEach(block => {
     const wrapper = document.createElement("div");
     wrapper.className = "cms-block-wrapper";
+    wrapper.dataset.blockId = block.id;
 
     let blockEl;
     if (block.type === "text") blockEl = renderTextBlock(block);
@@ -34,6 +35,7 @@ export function renderBlocks(container) {
 
     if (state.adminMode) {
       const del = document.createElement("button");
+      del.className = "block-delete-btn";
       del.textContent = "✖";
       del.onclick = e => {
         e.stopPropagation();
@@ -46,23 +48,26 @@ export function renderBlocks(container) {
     container.appendChild(wrapper);
   });
 
-  applyGlobalTextBg(); // ✅ ONE place
+  // ✅ Apply global text block background AFTER render
+  applyGlobalTextBg();
 }
 
-  /* APPLY GLOBAL TEXT BLOCK BG */
-  const textBg = state.page?.style?.textBlockBg;
-  if (textBg) {
-    container.querySelectorAll(".cms-block-wrapper").forEach(wrapper => {
-      const textBlock = wrapper.querySelector(".cms-text-block");
-      if (!textBlock) return;
 
-      textBlock.style.backgroundColor = textBg;
-      textBlock.style.padding = "12px";
-      textBlock.style.borderRadius = "8px";
-    });
-  }
-}  // ✅ THIS WAS MISSING
+/* ===============================
+   GLOBAL TEXT BLOCK BACKGROUND
+================================ */
+function applyGlobalTextBg() {
+  const state = getState();
+  const color = state.page?.style?.textBlockBg;
+  if (!color) return;
 
+  document.querySelectorAll(".cms-text-block").forEach(el => {
+    el.style.backgroundColor = color;
+    el.style.padding = "12px";
+    el.style.borderRadius = "8px";
+  });
+ }
+}
 
 /* ===============================
    TEXT BLOCK
