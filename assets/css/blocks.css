@@ -247,3 +247,9 @@ body.admin-mode .cms-btn {
   outline: 2px dashed rgba(24, 119, 242, 0.5);
   outline-offset: 2px;
 }
+/* ===============================
+   GLOBAL TEXT BLOCK BACKGROUND SMOOTH
+================================ */
+.cms-block-wrapper {
+  transition: background 0.2s ease;
+}
