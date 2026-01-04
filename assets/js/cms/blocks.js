@@ -51,6 +51,21 @@ export function renderBlocks(container) {
 }
 
 /* ===============================
+     APPLY GLOBAL TEXT BLOCK BG
+  ================================ */
+  const textBg = state.page?.style?.textBlockBg;
+
+  if (textBg) {
+    container.querySelectorAll(".cms-block-wrapper").forEach(wrapper => {
+      const blockEl = wrapper.querySelector(".cms-text-block");
+      if (!blockEl) return;
+
+      wrapper.style.backgroundColor = textBg;
+      wrapper.style.padding = "12px";
+      wrapper.style.borderRadius = "8px";
+    });
+  }
+/* ===============================
    TEXT BLOCK
 ================================ */
 function renderTextBlock(block, wrapper) {
@@ -363,21 +378,7 @@ document.addEventListener("cms-save", async () => {
   await savePage(getState().page);
   alert("Page saved");
 });
-/* ===============================
-     APPLY GLOBAL TEXT BLOCK BG
-  ================================ */
-  const textBg = state.page?.style?.textBlockBg;
 
-  if (textBg) {
-    container.querySelectorAll(".cms-block-wrapper").forEach(wrapper => {
-      const blockEl = wrapper.querySelector(".cms-text-block");
-      if (!blockEl) return;
-
-      wrapper.style.backgroundColor = textBg;
-      wrapper.style.padding = "12px";
-      wrapper.style.borderRadius = "8px";
-    });
-  }
 
 /* Apply on page render */
 document.addEventListener("cms-rerender", () => {
