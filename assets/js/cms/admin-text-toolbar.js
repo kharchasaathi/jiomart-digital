@@ -239,3 +239,31 @@ document.addEventListener("click", e => {
     forceRepaint(blockEl);
   }
 });
+/* =================================================
+   🔘 BUTTON URL HANDLER (ADMIN vs USER)
+================================================= */
+document.addEventListener("click", e => {
+  const btn = e.target.closest(".cms-btn");
+  if (!btn) return;
+
+  const isAdmin = getState().adminMode;
+
+  /* 🧑‍💼 ADMIN → edit URL */
+  if (isAdmin) {
+    e.preventDefault();
+
+    const current = btn.getAttribute("href") || "";
+    const url = prompt("Enter button link URL:", current);
+
+    if (url !== null) {
+      btn.setAttribute("href", url || "#");
+    }
+  }
+
+  /* 👤 USER → normal link open */
+  else {
+    if (!btn.getAttribute("href") || btn.getAttribute("href") === "#") {
+      e.preventDefault();
+    }
+  }
+});
