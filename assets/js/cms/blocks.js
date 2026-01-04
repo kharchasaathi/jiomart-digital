@@ -363,3 +363,40 @@ document.addEventListener("cms-save", async () => {
   await savePage(getState().page);
   alert("Page saved");
 });
+/* =================================================
+   GLOBAL TEXT BLOCK BACKGROUND (STEP 2)
+================================================= */
+document.addEventListener("cms-text-bg-change", e => {
+  const { color } = e.detail;
+  const state = getState();
+
+  state.page.styles ||= {};
+  state.page.styles.textBlockBg = color;
+
+  applyGlobalTextBg(color);
+});
+
+function applyGlobalTextBg(color) {
+  document.querySelectorAll(".cms-text-block").forEach(el => {
+    const wrapper = el.closest(".cms-block-wrapper");
+    if (!wrapper) return;
+
+    if (color) {
+      wrapper.style.background = color;
+      wrapper.style.padding = "12px";
+      wrapper.style.borderRadius = "8px";
+    } else {
+      wrapper.style.background = "";
+      wrapper.style.padding = "";
+      wrapper.style.borderRadius = "";
+    }
+  });
+}
+
+/* Apply on page render */
+document.addEventListener("cms-rerender", () => {
+  const state = getState();
+  const color = state.page?.styles?.textBlockBg;
+  if (color) applyGlobalTextBg(color);
+});
+
