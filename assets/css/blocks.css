@@ -224,3 +224,26 @@ body.admin-mode .cms-video-block:hover {
   outline: none;
   cursor: text;
 }
+/* =================================================
+   CMS BUTTON
+================================================= */
+.cms-btn {
+  display: inline-block;
+  padding: 8px 16px;
+  background: #1877f2;
+  color: #fff !important;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.cms-btn:hover {
+  background: #0f5bd7;
+}
+
+body.admin-mode .cms-btn {
+  outline: 2px dashed rgba(24, 119, 242, 0.5);
+  outline-offset: 2px;
+}
