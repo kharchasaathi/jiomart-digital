@@ -319,8 +319,13 @@ document.addEventListener("cms-text-bg-change", e => {
 
   // Apply to all text blocks
   document.querySelectorAll(".cms-block-wrapper").forEach(wrapper => {
-    wrapper.style.backgroundColor = color;
-  });
+  const block = wrapper.querySelector(".cms-block");
+  if (!block) return;
+
+  block.style.backgroundColor = color;
+  block.style.borderRadius = "8px";
+  block.style.padding = "12px";
+});
 
   console.log("Text block background applied:", color);
 });
