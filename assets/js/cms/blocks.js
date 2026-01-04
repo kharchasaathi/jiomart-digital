@@ -50,19 +50,19 @@ export function renderBlocks(container) {
   });
 
   /* ===============================
-     APPLY GLOBAL TEXT BLOCK BG
-  ================================ */
-  const textBg = state.page?.style?.textBlockBg;
-  if (textBg) {
-    container.querySelectorAll(".cms-block-wrapper").forEach(wrapper => {
-      const textBlock = wrapper.querySelector(".cms-text-block");
-      if (!textBlock) return;
+   APPLY GLOBAL TEXT BLOCK BG
+================================ */
+const textBg = state.page?.style?.textBlockBg;
 
-      wrapper.style.backgroundColor = textBg;
-      wrapper.style.padding = "12px";
-      wrapper.style.borderRadius = "8px";
-    });
-  }
+if (textBg) {
+  container.querySelectorAll(".cms-block-wrapper").forEach(wrapper => {
+    const textBlock = wrapper.querySelector(".cms-text-block");
+    if (!textBlock) return;
+
+    textBlock.style.backgroundColor = textBg;
+    textBlock.style.padding = "12px";
+    textBlock.style.borderRadius = "8px";
+  });
 }
 
 /* ===============================
