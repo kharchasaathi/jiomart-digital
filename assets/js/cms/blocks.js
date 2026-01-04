@@ -25,10 +25,9 @@ export function renderBlocks(container) {
   page.blocks.forEach(block => {
     const wrapper = document.createElement("div");
     wrapper.className = "cms-block-wrapper";
-    wrapper.dataset.blockId = block.id;
 
     let blockEl;
-    if (block.type === "text") blockEl = renderTextBlock(block, wrapper);
+    if (block.type === "text") blockEl = renderTextBlock(block);
     if (block.type === "image") blockEl = renderImageBlock(block);
     if (block.type === "video") blockEl = renderVideoBlock(block);
     if (block.type === "tabs") blockEl = renderTabsBlock(block);
@@ -46,6 +45,9 @@ export function renderBlocks(container) {
     wrapper.appendChild(blockEl);
     container.appendChild(wrapper);
   });
+
+  applyGlobalTextBg(); // ✅ ONE place
+}
 
   /* APPLY GLOBAL TEXT BLOCK BG */
   const textBg = state.page?.style?.textBlockBg;
@@ -65,7 +67,7 @@ export function renderBlocks(container) {
 /* ===============================
    TEXT BLOCK
 ================================ */
-function renderTextBlock(block, wrapper) {
+function renderTextBlock(block) {
   const el = document.createElement("div");
   el.className = "cms-text-block cms-block block-text editable";
 
@@ -75,18 +77,11 @@ function renderTextBlock(block, wrapper) {
 
   el.innerHTML = block.data.html;
 
+  // ✅ RESTORE TEXT STYLES (IMPORTANT)
   applyTextStyles(el, block.data.style);
-  el.querySelectorAll("*").forEach(c =>
-    applyTextStyles(c, block.data.style)
+  el.querySelectorAll("*").forEach(child =>
+    applyTextStyles(child, block.data.style)
   );
-
-  if (block.data.style.backgroundColor) {
-    wrapper.classList.add("has-bg");
-    wrapper.style.setProperty("--block-bg", block.data.style.backgroundColor);
-  } else {
-    wrapper.classList.remove("has-bg");
-    wrapper.style.removeProperty("--block-bg");
-  }
 
   if (getState().adminMode) {
     el.contentEditable = "true";
