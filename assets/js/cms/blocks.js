@@ -98,7 +98,7 @@ function renderTextBlock(block, wrapper) {
 }
 
 /* ===============================
-   TABS BLOCK – COMPLETE
+   TABS BLOCK – COMPLETE (FIXED)
 ================================ */
 function renderTabsBlock(block) {
   block.data ||= {};
@@ -127,6 +127,111 @@ function renderTabsBlock(block) {
 
   const content = document.createElement("div");
   content.className = "tabs-content";
+
+  block.data.tabs.forEach((tab, i) => {
+    const wrap = document.createElement("div");
+    wrap.style.display = "flex";
+    wrap.style.alignItems = "center";
+    wrap.style.gap = "6px";
+
+    const btn = document.createElement("button");
+    btn.textContent = tab.title;
+
+    const isActive = i === block.data.active;
+
+    btn.style.color = isActive
+      ? tab.style.activeColor
+      : tab.style.color;
+
+    btn.style.background = isActive
+      ? tab.style.activeBg
+      : "#e5e7eb";
+
+    if (isActive) btn.classList.add("active");
+
+    btn.onclick = () => {
+      block.data.active = i;
+      document.dispatchEvent(new Event("cms-rerender"));
+    };
+
+    wrap.appendChild(btn);
+
+    if (getState().adminMode) {
+      const edit = document.createElement("span");
+      edit.textContent = "✏️";
+      edit.style.cursor = "pointer";
+      edit.style.fontSize = "12px";
+
+      edit.onclick = e => {
+        e.stopPropagation();
+
+        const input = document.createElement("input");
+        input.type = "text";
+        input.value = tab.title;
+        input.style.width = "90px";
+
+        wrap.replaceWith(input);
+        input.focus();
+
+        const save = () => {
+          tab.title = input.value || "Tab";
+          document.dispatchEvent(new Event("cms-rerender"));
+        };
+
+        input.onblur = save;
+        input.onkeydown = e => {
+          if (e.key === "Enter") save();
+        };
+      };
+
+      wrap.appendChild(edit);
+    }
+
+    tabsBar.appendChild(wrap);
+  });
+
+  if (getState().adminMode) {
+    const addBtn = document.createElement("button");
+    addBtn.textContent = "+";
+    addBtn.onclick = () => {
+      block.data.tabs.push({
+        title: "New Tab",
+        html: "<p>New content</p>",
+        style: {
+          color: "#333",
+          activeBg: "#1877f2",
+          activeColor: "#ffffff"
+        }
+      });
+      block.data.active = block.data.tabs.length - 1;
+      document.dispatchEvent(new Event("cms-rerender"));
+    };
+    tabsBar.appendChild(addBtn);
+  }
+
+  const activeTab = block.data.tabs[block.data.active];
+
+  const editable = document.createElement("div");
+  editable.className = "editable";
+  editable.contentEditable = getState().adminMode;
+  editable.innerHTML = activeTab.html;
+
+  applyTextStyles(editable, activeTab.style);
+
+  editable.addEventListener("input", () => {
+    activeTab.html = editable.innerHTML;
+  });
+
+  editable.addEventListener("focus", () => {
+    setActiveBlock(block.id);
+  });
+
+  content.appendChild(editable);
+  root.appendChild(tabsBar);
+  root.appendChild(content);
+
+  return root;
+}
 
   /* ---------- TAB HEADERS ---------- */
   block.data.tabs.forEach((tab, i) => {
