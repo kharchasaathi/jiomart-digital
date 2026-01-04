@@ -96,7 +96,14 @@ toolbar.appendChild(textBgInput);
 
   document.body.appendChild(toolbar);
   toolbarCreated = true;
-
+/* TEXT BLOCK BACKGROUND CHANGE */
+textBgInput.oninput = e => {
+  document.dispatchEvent(
+    new CustomEvent("cms-text-bg-change", {
+      detail: { color: e.target.value }
+    })
+  );
+};
   /* RESTORE SAVED PAGE BG */
   const state = getState();
   if (state.page?.style?.backgroundColor) {
