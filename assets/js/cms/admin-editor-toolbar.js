@@ -37,13 +37,15 @@ function createToolbar() {
     boxShadow: "0 6px 20px rgba(0,0,0,0.35)"
   });
 
-  /* BUTTONS */
-  toolbar.appendChild(createButton("➕ Text", "text"));
-  toolbar.appendChild(createButton("🖼 Image", "image"));
-  toolbar.appendChild(createButton("🎥 Video", "video"));
-  toolbar.appendChild(createButton("📑 Tabs", "tabs"));
-  toolbar.appendChild(createButton("🎨 Page BG", "page-bg"));
-  toolbar.appendChild(createButton("💾 Save", "save"));
+/* BUTTONS */
+toolbar.appendChild(createButton("➕ Text", "text"));
+toolbar.appendChild(createButton("🖼 Image", "image"));
+toolbar.appendChild(createButton("🎥 Video", "video"));
+toolbar.appendChild(createButton("📑 Tabs", "tabs"));
+toolbar.appendChild(createButton("🟨 Text BG", "text-bg"));
+toolbar.appendChild(createButton("🎨 Page BG", "page-bg"));
+toolbar.appendChild(createButton("💾 Save", "save"));
+
 
   /* COLOR INPUT (HIDDEN) */
   const colorInput = document.createElement("input");
