@@ -48,23 +48,23 @@ export function renderBlocks(container) {
     wrapper.appendChild(blockEl);
     container.appendChild(wrapper);
   });
-}
 
-/* ===============================
+  /* ===============================
      APPLY GLOBAL TEXT BLOCK BG
   ================================ */
   const textBg = state.page?.style?.textBlockBg;
-
   if (textBg) {
     container.querySelectorAll(".cms-block-wrapper").forEach(wrapper => {
-      const blockEl = wrapper.querySelector(".cms-text-block");
-      if (!blockEl) return;
+      const textBlock = wrapper.querySelector(".cms-text-block");
+      if (!textBlock) return;
 
       wrapper.style.backgroundColor = textBg;
       wrapper.style.padding = "12px";
       wrapper.style.borderRadius = "8px";
     });
   }
+}
+
 /* ===============================
    TEXT BLOCK
 ================================ */
