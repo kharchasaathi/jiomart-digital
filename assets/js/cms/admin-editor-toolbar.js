@@ -60,23 +60,28 @@ toolbar.appendChild(textBgInput);
 
   /* CLICK HANDLER */
   toolbar.addEventListener("click", e => {
-    const btn = e.target.closest("button");
-    if (!btn) return;
+  const btn = e.target.closest("button");
+  if (!btn) return;
 
-    const action = btn.dataset.action;
+  const action = btn.dataset.action;
 
-    if (action === "save") {
-      document.dispatchEvent(new Event("cms-save"));
-      return;
-    }
+  if (action === "save") {
+    document.dispatchEvent(new Event("cms-save"));
+    return;
+  }
 
-    if (action === "page-bg") {
-      colorInput.click();
-      return;
-    }
+  if (action === "page-bg") {
+    colorInput.click();
+    return;
+  }
 
-    addBlock(action);
-  });
+  if (action === "text-bg") {
+    textBgInput.click();
+    return;
+  }
+
+  addBlock(action);
+});
 
   /* PAGE BACKGROUND CHANGE */
   colorInput.oninput = e => {
