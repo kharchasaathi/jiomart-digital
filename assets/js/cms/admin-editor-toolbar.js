@@ -99,6 +99,12 @@ colorInput.oninput = e => {
    TEXT BLOCK BACKGROUND CHANGE
 ================================ */
 textBgInput.oninput = e => {
+  const state = getState();
+  if (!state.page) return;
+
+  state.page.style ||= {};
+  state.page.style.textBlockBg = e.target.value;
+
   document.dispatchEvent(
     new CustomEvent("cms-text-bg-change", {
       detail: { color: e.target.value }
