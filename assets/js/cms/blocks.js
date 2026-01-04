@@ -303,6 +303,27 @@ function applyTextStyles(el, style = {}) {
   el.style.fontWeight = style.bold ? "bold" : "normal";
   el.style.fontStyle = style.italic ? "italic" : "normal";
 }
+/* ===============================
+   GLOBAL TEXT BLOCK BG HANDLER
+================================ */
+document.addEventListener("cms-text-bg-change", e => {
+  const color = e.detail?.color;
+  if (!color) return;
+
+  const state = getState();
+  if (!state.page || !Array.isArray(state.page.blocks)) return;
+
+  // Save globally (optional but recommended)
+  state.page.style ||= {};
+  state.page.style.textBlockBg = color;
+
+  // Apply to all text blocks
+  document.querySelectorAll(".cms-block-wrapper").forEach(wrapper => {
+    wrapper.style.backgroundColor = color;
+  });
+
+  console.log("Text block background applied:", color);
+});
 
 /* ===============================
    ADD / DELETE / SAVE
