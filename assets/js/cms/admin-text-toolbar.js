@@ -274,3 +274,23 @@ document.addEventListener("click", e => {
     }
   }
 });
+/* ===============================
+   LINK UPDATE HANDLER (BUTTON / LINK)
+================================ */
+document.addEventListener("input", e => {
+  if (!e.target.dataset.link && !e.target.dataset.target) return;
+
+  const sel = window.getSelection();
+  if (!sel || !sel.anchorNode) return;
+
+  const anchor = sel.anchorNode.parentElement?.closest("a");
+  if (!anchor) return;
+
+  if (e.target.dataset.link) {
+    anchor.href = e.target.value || "#";
+  }
+
+  if (e.target.dataset.target) {
+    anchor.target = e.target.checked ? "_blank" : "_self";
+  }
+});
