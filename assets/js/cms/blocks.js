@@ -26,7 +26,6 @@ export function renderBlocks(container) {
     const wrapper = document.createElement("div");
     wrapper.className = "cms-block-wrapper";
     wrapper.dataset.blockId = block.id;
-    wrapper.style.position = "relative";
 
     let blockEl;
     if (block.type === "text") blockEl = renderTextBlock(block, wrapper);
@@ -36,7 +35,6 @@ export function renderBlocks(container) {
 
     if (state.adminMode) {
       const del = document.createElement("button");
-      del.className = "block-delete-btn";
       del.textContent = "✖";
       del.onclick = e => {
         e.stopPropagation();
@@ -49,21 +47,20 @@ export function renderBlocks(container) {
     container.appendChild(wrapper);
   });
 
-  /* ===============================
-   APPLY GLOBAL TEXT BLOCK BG
-================================ */
-const textBg = state.page?.style?.textBlockBg;
+  /* APPLY GLOBAL TEXT BLOCK BG */
+  const textBg = state.page?.style?.textBlockBg;
+  if (textBg) {
+    container.querySelectorAll(".cms-block-wrapper").forEach(wrapper => {
+      const textBlock = wrapper.querySelector(".cms-text-block");
+      if (!textBlock) return;
 
-if (textBg) {
-  container.querySelectorAll(".cms-block-wrapper").forEach(wrapper => {
-    const textBlock = wrapper.querySelector(".cms-text-block");
-    if (!textBlock) return;
+      textBlock.style.backgroundColor = textBg;
+      textBlock.style.padding = "12px";
+      textBlock.style.borderRadius = "8px";
+    });
+  }
+}  // ✅ THIS WAS MISSING
 
-    textBlock.style.backgroundColor = textBg;
-    textBlock.style.padding = "12px";
-    textBlock.style.borderRadius = "8px";
-  });
-}
 
 /* ===============================
    TEXT BLOCK
