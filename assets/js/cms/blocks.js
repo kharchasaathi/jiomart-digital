@@ -67,7 +67,7 @@ function applyGlobalTextBg() {
     el.style.borderRadius = "8px";
   });
  }
-}
+
 
 /* ===============================
    TEXT BLOCK
@@ -380,7 +380,6 @@ document.addEventListener("cms-save", async () => {
 /* Apply on page render */
 document.addEventListener("cms-rerender", () => {
   const state = getState();
-  const color = state.page?.styles?.textBlockBg;
-  if (color) applyGlobalTextBg(color);
+  const color = state.page?.style?.textBlockBg;
+  if (color) applyGlobalTextBg();
 });
-
