@@ -303,32 +303,6 @@ function applyTextStyles(el, style = {}) {
   el.style.fontWeight = style.bold ? "bold" : "normal";
   el.style.fontStyle = style.italic ? "italic" : "normal";
 }
-/* ===============================
-   GLOBAL TEXT BLOCK BG HANDLER
-================================ */
-document.addEventListener("cms-text-bg-change", e => {
-  const color = e.detail?.color;
-  if (!color) return;
-
-  const state = getState();
-  if (!state.page || !Array.isArray(state.page.blocks)) return;
-
-  // Save globally (optional but recommended)
-  state.page.style ||= {};
-  state.page.style.textBlockBg = color;
-
-  // Apply to all text blocks
-  document.querySelectorAll(".cms-block-wrapper").forEach(wrapper => {
-  const block = wrapper.querySelector(".cms-block");
-  if (!block) return;
-
-  block.style.backgroundColor = color;
-  block.style.borderRadius = "8px";
-  block.style.padding = "12px";
-});
-
-  console.log("Text block background applied:", color);
-});
 
 /* ===============================
    ADD / DELETE / SAVE
@@ -389,35 +363,21 @@ document.addEventListener("cms-save", async () => {
   await savePage(getState().page);
   alert("Page saved");
 });
-/* =================================================
-   GLOBAL TEXT BLOCK BACKGROUND (STEP 2)
-================================================= */
-document.addEventListener("cms-text-bg-change", e => {
-  const { color } = e.detail;
-  const state = getState();
+/* ===============================
+     APPLY GLOBAL TEXT BLOCK BG
+  ================================ */
+  const textBg = state.page?.style?.textBlockBg;
 
-  state.page.styles ||= {};
-  state.page.styles.textBlockBg = color;
+  if (textBg) {
+    container.querySelectorAll(".cms-block-wrapper").forEach(wrapper => {
+      const blockEl = wrapper.querySelector(".cms-text-block");
+      if (!blockEl) return;
 
-  applyGlobalTextBg(color);
-});
-
-function applyGlobalTextBg(color) {
-  document.querySelectorAll(".cms-text-block").forEach(el => {
-    const wrapper = el.closest(".cms-block-wrapper");
-    if (!wrapper) return;
-
-    if (color) {
-      wrapper.style.background = color;
+      wrapper.style.backgroundColor = textBg;
       wrapper.style.padding = "12px";
       wrapper.style.borderRadius = "8px";
-    } else {
-      wrapper.style.background = "";
-      wrapper.style.padding = "";
-      wrapper.style.borderRadius = "";
-    }
-  });
-}
+    });
+  }
 
 /* Apply on page render */
 document.addEventListener("cms-rerender", () => {
