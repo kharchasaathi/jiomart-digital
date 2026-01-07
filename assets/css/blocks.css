@@ -8,19 +8,22 @@
 }
 
 /* =================================================
-   CMS BLOCK WRAPPER (KEY FIX)
+   CMS BLOCK WRAPPER (🎯 ONLY BG OWNER FOR TEXT)
 ================================================= */
 .cms-block-wrapper {
   position: relative;
   pointer-events: auto;
+  transition: background 0.2s ease;
+  border-radius: 12px;
 }
 
 /* =================================================
-   TEXT BLOCK (CRITICAL FIX)
+   TEXT BLOCK (NO BACKGROUND HERE)
 ================================================= */
 .cms-text-block {
   pointer-events: auto;
   min-height: 40px;
+  background: transparent; /* 🔥 IMPORTANT */
 }
 
 .cms-text-block.editable {
@@ -30,7 +33,6 @@
   cursor: text;
 }
 
-/* editable inner content */
 .cms-text-block[contenteditable="true"] {
   outline: none;
   cursor: text;
@@ -60,16 +62,24 @@
 }
 
 /* =================================================
-   GENERIC CMS BLOCK
+   GENERIC CMS BLOCK (IMAGE / VIDEO / TABS ONLY)
 ================================================= */
 .cms-block {
-  background: #fff;
   border: 1px dashed #ccc;
   padding: 16px;
   margin-bottom: 16px;
   min-height: 40px;
   position: relative;
   border-radius: 12px;
+  background: #fff;
+}
+
+/* 🚫 TEXT BLOCK MUST NOT HAVE DEFAULT BG */
+.cms-text-block.cms-block {
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin-bottom: 0;
 }
 
 /* Admin hover highlight */
@@ -86,64 +96,11 @@ body.admin-mode .cms-block:hover {
 }
 
 /* =================================================
-   LEGACY / GENERIC BLOCK
-================================================= */
-.block {
-  background: #fff;
-  margin-bottom: 18px;
-  border-radius: 12px;
-  padding: 20px;
-  position: relative;
-}
-
-body.admin-mode .block {
-  outline: 2px dashed rgba(24, 119, 242, 0.4);
-  outline-offset: 2px;
-}
-
-/* =================================================
-   BLOCK CONTROLS (ADMIN ONLY)
-================================================= */
-.block-controls {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  display: flex;
-  gap: 6px;
-  z-index: 10;
-}
-
-.block-controls button {
-  background: #1877f2;
-  color: #fff;
-  border: none;
-  padding: 4px 6px;
-  font-size: 12px;
-  border-radius: 4px;
-  cursor: pointer;
-}
-
-.block-controls button:hover {
-  background: #0f5bd7;
-}
-
-/* =================================================
    TEXT CONTENT
 ================================================= */
 .block-text {
   font-size: 16px;
   line-height: 1.6;
-}
-
-/* =================================================
-   PLACEHOLDER BLOCK
-================================================= */
-.block-placeholder {
-  padding: 40px;
-  text-align: center;
-  color: #888;
-  border: 2px dashed #ccc;
-  border-radius: 12px;
 }
 
 /* =================================================
@@ -166,7 +123,6 @@ body.admin-mode .block {
   border-radius: 6px;
 }
 
-/* Placeholder */
 .media-placeholder {
   padding: 40px 10px;
   color: #555;
@@ -181,7 +137,6 @@ body.admin-mode .block {
   color: #888;
 }
 
-/* Admin hover highlight */
 body.admin-mode .cms-image-block:hover,
 body.admin-mode .cms-video-block:hover {
   outline: 2px dashed var(--site-primary);
@@ -189,9 +144,8 @@ body.admin-mode .cms-video-block:hover {
 }
 
 /* =================================================
-   TABS BLOCK STYLES (FINAL MERGED)
+   TABS BLOCK
 ================================================= */
-
 .cms-tabs-block {
   border: 1px solid #ddd;
   padding: 12px;
@@ -224,6 +178,7 @@ body.admin-mode .cms-video-block:hover {
   outline: none;
   cursor: text;
 }
+
 /* =================================================
    CMS BUTTON
 ================================================= */
@@ -246,10 +201,4 @@ body.admin-mode .cms-video-block:hover {
 body.admin-mode .cms-btn {
   outline: 2px dashed rgba(24, 119, 242, 0.5);
   outline-offset: 2px;
-}
-/* ===============================
-   GLOBAL TEXT BLOCK BACKGROUND SMOOTH
-================================ */
-.cms-block-wrapper {
-  transition: background 0.2s ease;
 }
