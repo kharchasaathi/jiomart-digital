@@ -383,3 +383,17 @@ document.addEventListener("cms-rerender", () => {
   const color = state.page?.style?.textBlockBg;
   if (color) applyGlobalTextBg();
 });
+// 🔥 APPLY TEXT BG IMMEDIATELY (NO RERENDER)
+document.addEventListener("cms-text-bg-change", e => {
+  const color = e.detail?.color;
+  if (!color) return;
+
+  document.querySelectorAll(".cms-block-wrapper").forEach(wrapper => {
+    const text = wrapper.querySelector(".cms-text-block");
+    if (!text) return;
+
+    wrapper.style.backgroundColor = color;
+    wrapper.style.padding = "12px";
+    wrapper.style.borderRadius = "12px";
+  });
+});
